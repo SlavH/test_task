@@ -243,3 +243,4 @@ curl -X POST "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook" \
 ```
 
 The app also auto-registers the webhook on startup when `PUBLIC_BASE_URL` is HTTPS and `TELEGRAM_BOT_TOKEN` is set.
+# Trigger deploy
