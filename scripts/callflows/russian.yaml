@@ -1,0 +1,67 @@
+# FixCall Russian call-flow script (draft — translations need native speaker review)
+
+language: ru
+vertical: appliance_repair
+agent_name: Grace
+currency: USD
+service_fee: 99
+covered_brands: [LG, Samsung, GE]
+
+scenarios:
+
+  - id: standard_repair
+    name: Standard customer
+    trigger: "caller reports a broken appliance and is not under warranty"
+    steps:
+      - agent: "Dobry den. Zvonite v FixCall Appliance Repair, moya zovut Grace. Chem mogu pomoch?"
+        # Hello. FixCall Appliance Repair, this is Grace. How can I help?
+      - caller: "My dishwasher is leaking." / "U menya protiekaet posudomoechnaya mashina."
+      - agent: Collect appliance, brand, issue, name, callback number, service address. Read back callback number and address.
+      - agent: "There is a $99 service call fee for the visit. Does that work for you?" / "Stoyмость vyiezdnogo obsledovaniya — $99. Vas ustraivaet?"
+      - condition: caller says yes clearly
+      - tool: book_service_call (is_warranty: false, fee_accepted: true)
+      - agent: Confirm booking; office will call to confirm appointment time.
+      - tool: end_call
+    expected_outcome: booked as standard job, fee accepted
+    note: The $99 fee must be clearly accepted before booking. A vague answer, question, or silence is not a yes.
+
+  - id: warranty_covered
+    name: Warranty customer (covered)
+    trigger: "caller brings up warranty for LG, Samsung, or GE"
+    steps:
+      - agent: Collect intake (appliance, brand, issue, name, callback, address).
+      - caller: "My Samsung refrigerator isn't cooling, it's still under warranty." / "U menya holodilnik Samsung ne kholodit, on eshche na garanti."
+      - condition: caller raises warranty; brand is LG / Samsung / GE
+      - agent: Waive $99 fee. Do not quote the fee.
+      - tool: book_service_call (is_warranty: true)
+      - agent: Confirm warranty booking; office will call to confirm time.
+      - tool: end_call
+    expected_outcome: booked as warranty job, fee waived
+    note: Warranty applies only to LG, Samsung, GE, and only if the caller raises it. Never ask "Is it under warranty?" as part of normal intake.
+
+  - id: warranty_company_rep
+    name: Warranty company rep
+    trigger: "caller is from a home warranty company with a work order"
+    steps:
+      - caller: "I'm calling from [Company] with a work order for a GE oven."
+      - agent: Do not book. Do not quote fee.
+      - agent: Take message — name, company, callback number, job details.
+      - tool: take_warranty_message
+      - agent: Team will call back. Do not promise a time.
+      - tool: end_call
+    expected_outcome: message taken, no booking
+
+  - id: spam
+    name: Spam / sales
+    trigger: "sales pitch, robocall, marketing, unrelated"
+    steps:
+      - caller: "I'm calling about a limited time solar panel deal."
+      - agent: "Sorry, I can't help with that." / "Proshchu, ne mogu vam pomoch."
+      - tool: end_call
+    expected_outcome: polite refusal, call ended, no booking, no message
+
+guardrails:
+  - fee: never skip fee acceptance for standard jobs; server validates against transcript.
+  - warranty: only LG, Samsung, GE; only if caller mentions warranty; brand must be confirmed in call.
+  - spam: no booking, no message, end call promptly.
+  - consent: state at call start that the call is recorded for quality/training (all-party consent).

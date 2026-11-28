@@ -10,6 +10,31 @@ export const CALL_TYPES = [
   "other",
 ];
 
+// Multilingual detection helpers for Armenian (hy) and Russian (ru) pilot.
+// Brand names (LG, Samsung, GE) are language-neutral and handled by BRAND_ALIASES.
+// Armenian translations marked TBD need native speaker review before pilot.
+export const MULTILINGUAL_WARRANTY_TERMS = [
+  /\bwarrant(y|ies)\b/i,        // English
+  /\bгаранти(y|i|e|ey|i[ie])\b/i,  // Russian: гарантия, гарантии, гарантию, гарантией
+  /\bգ্যারանտ(i|iа|ie)\b/i,   // Armenian: գ്യaranteia (TBD — native review needed)
+];
+
+// Phrases the agent uses to quote the $99 fee, in each pilot language.
+// The number "99" is language-neutral; local wording around it varies.
+export const MULTILINGUAL_FEE_QUOTE = [
+  /(\$\s*99\b|ninety[-\s]?nine\b)/i,  // English: $99 / ninety-nine
+  /99\s*доллар/i,                      // Russian: 99 долларов
+  /99\s*USD/i,                         // language-neutral marker
+  /99\s*դոլար/i,                       // Armenian: 99 դոլար (TBD — native review needed)
+];
+
+// Caller phrases that count as a clear "yes" to the fee, per language.
+export const MULTILINGUAL_FEE_ACCEPTED = [
+  /\b(yes|yeah|yep|sure|okay|ok|sounds good|that works|that'?s fine|fine|go ahead|absolutely|correct|alright)\b/i,  // English
+  /\b(да|да, устраивает|хорошо|согласен|нормально|все устраивает)\b/i,  // Russian
+  /\b(ayo|այո| actuaciones|デュル)\b/i,  // Armenian:այո=yes (TBD — native review needed)
+];
+
 const BRAND_ALIASES = {
   LG: ["lg"],
   Samsung: ["samsung"],
@@ -53,10 +78,9 @@ export function detectFeeAcceptance(call) {
   for (let index = 0; index < turns.length; index += 1) {
     const turn = turns[index];
     if (turn.role !== "agent") continue;
-    if (
-      /(\$\s*99\b|ninety[-\s]?nine\b)/i.test(turn.content) &&
-      /\b(fee|service call|visit|charge|cost)\b/i.test(turn.content)
-    ) {
+    const quoted = MULTILINGUAL_FEE_QUOTE.some((re) => re.test(turn.content)) &&
+      /\b(fee|service call|visit|charge|cost|havatk|havatkan|dollar|USD|ծ acostumbrat)\b/i.test(turn.content);
+    if (quoted) {
       feeIndex = index;
     }
   }
@@ -71,14 +95,12 @@ export function detectFeeAcceptance(call) {
   }
   const last = replies[replies.length - 1].content;
   const strongNegative =
-    /\b(not interested|don'?t want|do not want|won'?t|will not|can'?t afford|too much|too expensive|not paying|no thanks|no thank you)\b/i.test(
+    /\b(not interested|don'?t want|do not want|won'?t|will not|can'?t afford|too much|too expensive|not paying|no thanks|no thank you|net|ne nuzhen|ne hotchu|che|vche)\b/i.test(
       last,
     );
   const positive =
-    /\b(yes|yeah|yep|sure|okay|ok|sounds good|that works|that'?s fine|fine|go ahead|absolutely|correct|alright)\b/i.test(
-      last,
-    );
-  const directNo = /^\s*(no|nope|nah)\b/i.test(last);
+    MULTILINGUAL_FEE_ACCEPTED.some((re) => re.test(last));
+  const directNo = /^\s*(no|nope|nah|net|che)\b/i.test(last);
   if (strongNegative) {
     return { quoted: true, accepted: false, evidence: last };
   }
@@ -95,7 +117,7 @@ export function callMentionsWarranty(call) {
   const text = normalizeTranscript(call)
     .map((turn) => turn.content)
     .join(" ");
-  return /\bwarrant(y|ies)\b/i.test(text);
+  return MULTILINGUAL_WARRANTY_TERMS.some((re) => re.test(text));
 }
 
 export function callMentionsBrand(call, brand) {
