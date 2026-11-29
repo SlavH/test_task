@@ -1,6 +1,6 @@
 {
-  "agent_name": "FixCall - Grace",
-  "voice_id": "11labs-Grace",
+  "agent_name": "AI Calling Agency - Seda",
+  "voice_id": "11labs-Seda",
   "voice_model": "eleven_flash_v2_5",
   "voice_speed": 0.97,
   "enable_dynamic_voice_speed": true,
@@ -10,13 +10,15 @@
   "backchannel_frequency": 0.7,
   "backchannel_words": ["mm-hmm", "yeah", "right", "okay"],
   "denoising_mode": "noise-cancellation",
-  "language": "en-US",
+  "language": "hy-AM",
   "max_call_duration_ms": 900000,
   "end_call_after_silence_ms": 10000,
   "webhook_timeout_ms": 10000,
   "webhook_events": ["call_ended", "call_analyzed"],
   "boosted_keywords": [
-    "FixCall",
+    "AI Calling Agency",
+    "Seda",
+    "Սեդա",
     "LG",
     "Samsung",
     "General Electric",
@@ -43,7 +45,7 @@
   "llm": {
     "model": "gpt-5.6-terra",
     "model_temperature": 0.35,
-    "begin_message": "Thanks for calling FixCall Appliance Repair, this is Grace. How can I help?"
+    "begin_message": "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"
   },
   "analysis_summary_prompt": "Summarize this call in 2-3 sentences for the repair office. Include who called, the appliance and issue if relevant, and the outcome. Only use facts stated in the call. Do not invent details.",
   "post_call_analysis_model": "gpt-5.6-terra",

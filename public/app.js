@@ -355,7 +355,7 @@ function renderFeed() {
         el(
           "p",
           "",
-          "Start a live browser call to hear Grace handle a real conversation. The summary appears here when the call ends.",
+          "Start a live browser call to hear Seda handle a real conversation. The summary appears here when the call ends.",
         ),
       );
       const button = el("button", "text-button", "Test the voice agent");
@@ -550,7 +550,7 @@ function renderDetail() {
     for (const turn of item.transcript) {
       const row = el("div", `turn ${turn.role === "user" ? "user" : "agent"}`);
       row.append(
-        el("span", "turn-role", turn.role === "user" ? "Caller" : "Grace"),
+        el("span", "turn-role", turn.role === "user" ? "Caller" : "Seda"),
         el("span", "turn-bubble", turn.content),
       );
       transcript.append(row);
@@ -737,7 +737,7 @@ function resetCallDialog() {
 
 function openCallDialog() {
   resetCallDialog();
-  elements.callTitle.textContent = "Call Grace";
+  elements.callTitle.textContent = "Call Seda";
   if (state.config && !state.config.agentConfigured) {
     elements.callError.textContent =
       "The voice agent is not provisioned yet. Add RETELL_AGENT_ID and try again.";
@@ -762,23 +762,23 @@ function closeCallDialog() {
 }
 
 async function startCall() {
-  if (!window.FixCallVoice) {
+  if (!window.AI Calling AgencyVoice) {
     elements.callError.textContent =
       "Voice bundle missing. Run npm run build, then reload the page.";
     return;
   }
   elements.callError.textContent = "";
   elements.startCall.disabled = true;
-  elements.callStatus.textContent = "Connecting to Grace...";
+  elements.callStatus.textContent = "Connecting to Seda...";
   setCallUI("connecting");
   try {
-    voiceController = await window.FixCallVoice.startVoiceDemo({
+    voiceController = await window.AI Calling AgencyVoice.startVoiceDemo({
       name: elements.callName.value.trim(),
       onStatus: (status) => {
         if (status === "live") {
-          elements.callStatus.textContent = "Grace is listening";
+          elements.callStatus.textContent = "Seda is listening";
         } else if (status === "connecting") {
-          elements.callStatus.textContent = "Connecting to Grace...";
+          elements.callStatus.textContent = "Connecting to Seda...";
         }
       },
       onTalking: (talking) => {
@@ -803,7 +803,7 @@ async function startCall() {
     });
     callActive = true;
     setCallUI("live");
-    elements.callStatus.textContent = "Grace is listening. Say hello.";
+    elements.callStatus.textContent = "Seda is listening. Say hello.";
     startTimer();
     setTimeout(() => elements.endCall.focus(), 100);
   } catch (error) {
@@ -962,7 +962,7 @@ async function applyPersona() {
     try { applyData = applyText ? JSON.parse(applyText) : {}; } catch { applyData = { error: applyText }; }
     if (!applyResponse.ok) throw new Error(applyData.error || `Apply failed (${applyResponse.status})`);
     elements.personaStatus.textContent = `Applied as version ${applyData.state?.version ?? ""}`;
-    showToast("Persona applied to Grace");
+    showToast("Persona applied to Seda");
   } catch (error) {
     elements.personaError.textContent = error.message;
     elements.personaStatus.textContent = "Apply failed";

@@ -2,7 +2,7 @@
 
 language: hy
 vertical: appliance_repair
-agent_name: Grace
+agent_name: Seda
 currency: USD
 service_fee: 99
 covered_brands: [LG, Samsung, GE]
@@ -13,8 +13,8 @@ scenarios:
     name: Standard customer
     trigger: "caller reports a broken appliance and is not under warranty"
     steps:
-      - agent: "Barev. FixCall Appliance Repair-ov, Grace em. Inchvor karoghum em kargnvel?"
-        # Hello. FixCall Appliance Repair, this is Grace. How can I help?
+      - agent: "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"
+        # Hello. AI Calling Agency, this is Seda. How can I help?
       - caller: "My dishwasher is leaking." / "Kukhni mashinayi chka e."
       - agent: Collect appliance, brand, issue, name, callback number, service address. Read back callback number and address.
       - agent: "There is a $99 service call fee for the visit. Does that work for you?" / "$99 zrvatakan havatk nerkinu e. Du es ays kargara?"

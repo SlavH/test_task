@@ -34,7 +34,7 @@ export function loadConfig(env = process.env) {
       env.DATABASE_URL ||
       env.POSTGRES_PRISMA_URL ||
       "",
-    companyName: env.COMPANY_NAME || "FixCall Appliance Repair",
+    companyName: env.COMPANY_NAME || "AI Calling Agency",
     timezone: env.TIMEZONE || "America/Los_Angeles",
     dashboardTitle: env.DASHBOARD_TITLE || "FixCall Inbox",
     dashboardUser: env.DASHBOARD_USER || "admin",

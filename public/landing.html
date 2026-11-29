@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>AI Calling Agency — Never Miss a Call</title>
+    <meta name="description" content="AI voice receptionist for call centers. Armenian, Russian, English. Book jobs, handle warranty, block spam. 24/7." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+image" />
+    <link rel="stylesheet" href="/landing.css" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  </head>
+  <body>
+    <!-- Audio waveform visualizer canvas -->
+    <canvas id="voice-orb" class="voice-orb"></canvas>
+
+    <header class="site-header">
+      <div class="logo">
+        <div class="logo-mark">ACA</div>
+        <div class="logo-text">AI Calling Agency</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Scenarios</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Live Demo</a>
+        <a href="/inbox" class="nav-btn">Admin Inbox</a>
+      </nav>
+      <button class="nav-cta" onclick="scrollToSection('#pilot')">Start Free Pilot</button>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <span class="hero-kicker">AI Voice Receptionist for Call Centers</span>
+        <h1 class="hero-title">Never miss a call.<br><span class="gradient-text">Book jobs while you sleep.</span></h1>
+        <p class="hero-sub">Seda answers in Armenian, Russian, and English. Qualifies callers, books service calls, handles warranty, takes messages, blocks spam — 24/7.</p>
+        <div class="hero-actions">
+          <button class="hero-btn primary" onclick="scrollToSection('#pilot')">Start Free Pilot</button>
+          <button class="hero-btn ghost" onclick="scrollToSection('#demo')">Try Seda</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">never sleeps</span></div>
+          <div class="stat"><span class="stat-num">3</span><span class="stat-lang">languages</span></div>
+          <div class="stat"><span class="stat-num">$0</span><span class="stat-label">setup fee</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call scenarios (scroll morph) -->
+    <section id="features" class="scenarios">
+      <h2 class="section-title">How Seda Handles Every Call</h2>
+      <div class="scenario-scroll">
+        <div class="scenario-card standard" data-scenario="standard">
+          <div class="scenario-badge">Standard Repair</div>
+          <div class="scenario-title">Dishwasher leaking</div>
+          <div class="scenario-flow">
+            <div class="flow-step">Capture name, callback, address</div>
+            <div class="flow-step">Quote $99 fee</div>
+            <div class="flow-step">Get clear yes</div>
+            <div class="flow-step">Book job</div>
+          </div>
+          <div class="scenario-outcome">Booked · Fee accepted</div>
+        </div>
+        <div class="scenario-card warranty" data-scenario="warranty">
+          <div class="scenario-badge">Warranty (Covered)</div>
+          <div class="scenario-title">Samsung fridge under warranty</div>
+          <div class="scenario-flow">
+            <div class="flow-step">Caller raises warranty</div>
+            <div class="flow-step">Verify LG/Samsung/GE</div>
+            <div class="flow-step">Fee waived</div>
+            <div class="flow-step">Book warranty job</div>
+          </div>
+          <div class="scenario-outcome">Booked · Fee waived</div>
+        </div>
+        <div class="scenario-card rep" data-scenario="rep">
+          <div class="scenario-badge">Warranty Company</div>
+          <div class="scenario-title">American Home Shield rep</div>
+          <div class="scenario-flow">
+            <div class="flow-step">Take message</div>
+            <div class="flow-step">Name, company, callback</div>
+            <div class="flow-step">Job details</div>
+            <div class="flow-step">No booking, no fee</div>
+          </div>
+          <div class="scenario-outcome">Message taken</div>
+        </div>
+        <div class="scenario-card spam" data-scenario="spam">
+          <div class="scenario-badge">Spam / Sales</div>
+          <div class="scenario-title">Solar panel deal</div>
+          <div class="scenario-flow">
+            <div class="flow-step">Identify as spam</div>
+            <div class="flow-step">Polite refusal</div>
+            <div class="flow-step">End call</div>
+            <div class="flow-step">No booking, no message</div>
+          </div>
+          <div class="scenario-outcome">Call ended</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+      <h2 class="section-title">Simple Pricing</h2>
+      <div class="pricing-cards">
+        <div class="pricing-card standard">
+          <div class="card-name">Starter</div>
+          <div class="card-price"><span class="price-num">$49</span><span class="price-period">/mo</span></div>
+          <div class="card-description">For small call centers testing the agent</div>
+          <ul class="card-features">
+            <li><span class="check">✓</span> 100 calls/month</li>
+            <li><span class="check">✓</span> Armenian + Russian + English</li>
+            <li><span class="check">✓</span> Admin inbox + Telegram alerts</li>
+            <li><span class="check">✓</span> Email support</li>
+          </ul>
+          <button class="card-btn">Start Pilot</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="card-badge">Most Popular</div>
+          <div class="card-name">Growth</div>
+          <div class="card-price"><span class="price-num">$149</span><span class="price-period">/mo</span></div>
+          <div class="card-description">For growing call centers</div>
+          <ul class="card-features">
+            <li><span class="check">✓</span> 500 calls/month</li>
+            <li><span class="check">✓</span> All languages</li>
+            <li><span class="check">✓</span> Admin inbox + Telegram alerts</li>
+            <li><span class="check">✓</span> Priority email support</li>
+            <li><span class="check">✓</span> Custom scripts</li>
+          </ul>
+          <button class="card-btn card-btn-primary">Start Pilot</button>
+        </div>
+        <div class="pricing-card enterprise">
+          <div class="card-name">Enterprise</div>
+          <div class="card-price"><span class="price-num">Custom</span></div>
+          <div class="card-description">For high-volume call centers</div>
+          <ul class="card-features">
+            <li><span class="check">✓</span> Unlimited calls</li>
+            <li><span class="check">✓</span> All languages</li>
+            <li><span class="check">✓</span> Custom integrations</li>
+            <li><span class="check">✓</span> Dedicated support</li>
+            <li><span class="check">✓</span> SLA guaranteed</li>
+          </ul>
+          <button class="card-btn">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live demo -->
+    <section id="demo" class="demo">
+      <h2 class="section-title">Try Seda Live</h2>
+      <div class="demo-card">
+        <div class="demo-visual">
+          <div class="waveform-placeholder"></div>
+          <div class="demo-status">Ready to take your call</div>
+        </div>
+        <div class="demo-actions">
+          <button class="demo-btn" onclick="startDemoCall()">Call Seda</button>
+          <p class="demo-hint">Click to start a live browser call</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilot CTA -->
+    <section id="pilot" class="pilot-cta">
+      <div class="pilot-content">
+        <h2 class="pilot-title">Ready to stop missing calls?</h2>
+        <p class="pilot-sub">Start a free 1–2 week pilot. We'll set up Seda for your call center, forward a line, and deliver transcripts + Telegram alerts after every call.</p>
+        <form class="pilot-form">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Work email" required />
+          <input type="tel" placeholder="Phone number" required />
+          <input type="text" placeholder="Call center name" required />
+          <button type="submit" class="pilot-btn">Request Free Pilot</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-logo">AI Calling Agency</div>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-note">Calls are recorded with consent. Armenian Data Protection Law compliant.</div>
+      </div>
+    </footer>
+
+    <script src="/landing.js"></script>
+  </body>
+</html>

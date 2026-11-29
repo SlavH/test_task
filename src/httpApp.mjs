@@ -39,7 +39,7 @@ function setSecurityHeaders(req, res, next) {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "script-src 'self'",
+      "script-src 'self' https://cdnjs.cloudflare.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https:",
       "font-src 'self'",
@@ -662,7 +662,7 @@ export function createApp({
 
   app.get("/", (req, res) => {
     res.setHeader("Cache-Control", "no-cache");
-    res.sendFile(path.join(publicDir, "index.html"));
+    res.sendFile(path.join(publicDir, "landing.html"));
   });
 
   app.use((req, res) => {
