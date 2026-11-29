@@ -1,20 +1,21 @@
 /* AI Calling Agency — Landing Page Styles */
-/* Direction 3: Shader Studio — Dark mode, glassmorphism, gradient accents */
+/* Direction 3: Shader Studio — Dark mode, glassmorphism, WebGL shader accents */
+/* Design: "Voice Made Visible" (Ձայնը՝ տեսանելի) */
 
 :root {
-  --bg-dark: #050508;
-  --bg-card: rgba(15, 20, 35, 0.6);
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --bg-dark: #050B1F;
+  --bg-card: rgba(10, 26, 74, 0.6);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.1);
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.6);
   --text-muted: rgba(255, 255, 255, 0.4);
-  --accent-magenta: #d946ef;
-  --accent-lime: #84cc16;
-  --accent-cyan: #06b6d4;
-  --accent-purple: #7c3aed;
-  --accent-gradient: linear-gradient(135deg, #d946ef 0%, #84cc16 50%, #06b6d4 100%);
-  --shadow-glow: 0 0 40px rgba(217, 70, 239, 0.2);
+  --accent-cyan: #1F4BFF;
+  --accent-sky: #4DA3FF;
+  --accent-ice: #CFE8FF;
+  --accent-apricot: #FF9A4D;
+  --accent-glass: rgba(31, 75, 255, 0.15);
+  --shadow-glow: 0 0 40px rgba(31, 75, 255, 0.2);
   --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -41,8 +42,8 @@ body {
   position: absolute;
   top: -100px;
   left: 0;
-  background: var(--accent-magenta);
-  color: #050505;
+  background: var(--accent-cyan);
+  color: #050B1F;
   padding: 0.75rem 1rem;
   z-index: 9999;
   text-decoration: none;
@@ -83,8 +84,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: 100%;
 }
 
 .logo {
@@ -106,7 +106,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #050505;
+  color: #050B1F;
   font-weight: 800;
   font-size: 0.85rem;
   box-shadow: var(--shadow-glow);
@@ -158,7 +158,7 @@ body {
 
 .nav-cta {
   background: var(--gradient-text);
-  color: #050505;
+  color: #050B1F;
   border: none;
   padding: 0.7rem 1.5rem;
   border-radius: 10px;
@@ -171,15 +171,9 @@ body {
 
 .nav-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 50px rgba(217, 70, 239, 0.4);
+  box-shadow: 0 0 50px rgba(31, 75, 255, 0.4);
 }
 
-.nav-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 50px rgba(217, 70, 239, 0.4);
-}
-
-/* Mobile menu button */
 .mobile-menu-btn {
   display: none;
   flex-direction: column;
@@ -231,9 +225,8 @@ body {
   position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  flex-direction: column;
+  justify-content: flex-start;
   padding: 10rem 1rem 6rem;
   overflow: hidden;
 }
@@ -258,7 +251,7 @@ body {
 }
 
 .hero-title {
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(3rem, 6vw, 5rem);
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: 1.5rem;
@@ -301,7 +294,7 @@ body {
 
 .hero-btn.primary {
   background: var(--gradient-text);
-  color: #050505;
+  color: #050B1F;
   box-shadow: var(--shadow-glow);
 }
 
@@ -350,24 +343,6 @@ body {
 }
 
 /* Section titles */
-.section-header {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.section-kicker {
-  display: inline-block;
-  background: var(--accent-glass);
-  color: var(--accent-magenta);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  margin-bottom: 1rem;
-  border: 1px solid rgba(217, 70, 239, 0.3);
-}
-
 .section-title {
   font-size: 2.5rem;
   font-weight: 800;
@@ -631,7 +606,7 @@ section[id] {
 
 .card-btn-primary {
   background: var(--gradient-text);
-  color: #050505;
+  color: #050B1F;
   box-shadow: var(--shadow-glow);
 }
 
