@@ -105,7 +105,6 @@ function initMobileMenu() {
     menu.classList.toggle('open');
   });
 
-  // Close menu when clicking a link
   menu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       btn.setAttribute('aria-expanded', 'false');
@@ -171,7 +170,6 @@ function scrollToSection(selector) {
 
 /* --- Initialize everything --- */
 document.addEventListener('DOMContentLoaded', () => {
-  // Remove no-js class so JS-driven animations take over
   document.documentElement.classList.remove('no-js');
   initVoiceOrb();
   initScrollMorph();
