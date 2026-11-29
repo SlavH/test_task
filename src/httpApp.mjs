@@ -662,7 +662,12 @@ export function createApp({
 
   app.get("/", (req, res) => {
     res.setHeader("Cache-Control", "no-cache");
-    res.sendFile(path.join(publicDir, "landing.html"));
+    res.sendFile(path.join(publicDir, "index.html"));
+  });
+
+  app.get("/inbox", (req, res) => {
+    res.setHeader("Cache-Control", "no-cache");
+    res.sendFile(path.join(publicDir, "inbox.html"));
   });
 
   app.use((req, res) => {
