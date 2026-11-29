@@ -94,6 +94,7 @@ export function createApp({
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
   app.use(setSecurityHeaders);
+  app.use(express.static(publicDir, { maxAge: "1y" }));
 
   function isAdmin(req) {
     if (!config.dashboardPassword) return true;
