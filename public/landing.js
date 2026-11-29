@@ -145,6 +145,8 @@ function scrollToSection(selector) {
 
 /* --- Initialize everything --- */
 document.addEventListener('DOMContentLoaded', () => {
+  // Remove no-js class so JS-driven animations take over
+  document.documentElement.classList.remove('no-js');
   initVoiceOrb();
   initScrollMorph();
   initPilotForm();

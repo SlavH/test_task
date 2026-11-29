@@ -43,6 +43,7 @@ body {
   height: 100%;
   z-index: -1;
   opacity: 0.3;
+  pointer-events: none;
 }
 
 /* Header */
@@ -149,10 +150,9 @@ body {
   position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 6rem 1rem 4rem;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8rem 1rem 4rem;
   overflow: hidden;
 }
 
@@ -276,6 +276,11 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* Scroll margin for fixed header */
+section[id] {
+  scroll-margin-top: 100px;
+}
+
 /* Scenarios - scroll morph */
 .scenarios {
   padding: 8rem 1rem;
@@ -299,6 +304,13 @@ body {
   transition: var(--transition);
   position: relative;
   overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.no-js .scenario-card {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .scenario-card:hover {
