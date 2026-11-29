@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#10201f" />
-    <title>FixCall Inbox</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="dark" />
+    <title>AI Calling Agency — Call Inbox</title>
+    <meta name="description" content="AI voice receptionist call inbox — transcripts, bookings, messages" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+image" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
         <div class="brand">
-          <div class="brand-mark" aria-hidden="true">FC</div>
+          <div class="brand-mark" aria-hidden="true">ACA</div>
           <div class="brand-copy">
-            <strong>FixCall</strong>
+            <strong>AI Calling Agency</strong>
             <span>Call inbox</span>
           </div>
         </div>
@@ -30,175 +30,207 @@
           </span>
         </button>
 
-        <nav class="nav" aria-label="Call filters">
-          <p class="nav-label">Inbox</p>
-          <button class="nav-item is-active" data-filter="all" type="button">
-            <span>All calls</span><span class="nav-count" data-count="all">0</span>
+        <nav class="nav">
+          <span class="nav-label">Calls</span>
+          <button class="nav-item" id="nav-all">
+            <span><span class="dot dot-standard"></span>All calls</span>
+            <span class="nav-count">0</span>
           </button>
-          <button class="nav-item" data-filter="standard" type="button">
-            <span><i class="dot dot-standard"></i>Standard</span><span class="nav-count" data-count="standard">0</span>
+          <button class="nav-item" id="nav-standard">
+            <span><span class="dot dot-standard"></span>Standard</span>
+            <span class="nav-count">0</span>
           </button>
-          <button class="nav-item" data-filter="warranty" type="button">
-            <span><i class="dot dot-warranty"></i>Warranty</span><span class="nav-count" data-count="warranty">0</span>
+          <button class="nav-item" id="nav-warranty">
+            <span><span class="dot dot-warranty"></span>Warranty</span>
+            <span class="nav-count">0</span>
           </button>
-          <button class="nav-item" data-filter="warranty_company" type="button">
-            <span><i class="dot dot-company"></i>Warranty reps</span><span class="nav-count" data-count="warranty_company">0</span>
+          <button class="nav-item" id="nav-company">
+            <span><span class="dot dot-company"></span>Warranty reps</span>
+            <span class="nav-count">0</span>
           </button>
-          <button class="nav-item" data-filter="spam" type="button">
-            <span><i class="dot dot-spam"></i>Spam</span><span class="nav-count" data-count="spam">0</span>
-          </button>
-          <button class="nav-item" data-filter="other" type="button">
-            <span><i class="dot dot-other"></i>Other</span><span class="nav-count" data-count="other">0</span>
+          <button class="nav-item" id="nav-spam">
+            <span><span class="dot dot-spam"></span>Spam</span>
+            <span class="nav-count">0</span>
           </button>
         </nav>
 
         <div class="sidebar-footer">
           <div class="status-line">
-            <span class="pulse" id="connection-dot"></span>
-            <span id="connection-label">Connecting</span>
+            <span class="dot pulse"></span>
+            <span>System online</span>
           </div>
           <div class="status-line muted">
-            <span>Grace</span>
-            <span id="agent-state">Checking agent</span>
+            <span class="dot"></span>
+            <span>12:45 PM</span>
           </div>
         </div>
       </aside>
 
       <main class="main">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">Live operations</p>
-            <h1 id="page-title">Call inbox</h1>
-            <p class="page-subtitle" id="page-subtitle">Every call, summarized for the office.</p>
+        <div class="topbar">
+          <div class="topbar-left">
+            <span class="eyebrow">Live operations</span>
+            <h1>Call inbox</h1>
           </div>
           <div class="top-actions">
-            <span class="live-pill"><span class="pulse"></span>Live</span>
-            <button class="icon-button" id="open-persona" type="button" title="Persona settings" aria-label="Persona settings">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
-            </button>
-            <button class="icon-button" id="refresh" type="button" title="Refresh calls" aria-label="Refresh calls">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+            <span class="live-pill">
+              <span class="dot dot-standard"></span>
+              Live
+            </span>
+            <button class="icon-button" id="refresh-btn" title="Refresh">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6M3 4h18l-8 8-8-8"/><path d="M20 4h6M4 20h6"/></svg>
             </button>
           </div>
-        </header>
+        </div>
 
-        <section class="stat-grid" aria-label="Call totals">
-          <article class="stat-card">
-            <span class="stat-label">Calls</span>
-            <strong id="stat-all">0</strong>
-            <small>all time</small>
-          </article>
-          <article class="stat-card accent">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total calls</span>
+            <strong id="stat-total">0</strong>
+            <small>Today</small>
+          </div>
+          <div class="stat-card accent">
             <span class="stat-label">Booked</span>
             <strong id="stat-booked">0</strong>
-            <small>service requests</small>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Warranty</span>
-            <strong id="stat-warranty">0</strong>
-            <small>covered jobs</small>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Warranty reps</span>
-            <strong id="stat-warranty_company">0</strong>
-            <small>messages taken</small>
-          </article>
-        </section>
-
-        <section class="feed-panel">
-          <div class="feed-toolbar">
-            <label class="search">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-              <input id="search" type="search" placeholder="Search name, number, issue..." autocomplete="off" />
-            </label>
-            <div class="view-label" id="feed-label">All calls</div>
+            <small>Service calls</small>
           </div>
-          <div class="feed" id="feed" aria-live="polite"></div>
-        </section>
-      </main>
-
-      <aside class="detail" id="detail" aria-label="Call details">
-        <div class="detail-empty" id="detail-empty">
-          <div class="empty-mark" aria-hidden="true">FC</div>
-          <h2>A quieter inbox</h2>
-          <p>Select a call to see the summary, booking details, and transcript.</p>
-          <button class="text-button" id="empty-demo" type="button">Try a live voice call</button>
+          <div class="stat-card">
+            <span class="stat-label">Messages</span>
+            <strong id="stat-messages">0</strong>
+            <small>Warranty reps</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Spam blocked</span>
+            <strong id="stat-spam">0</strong>
+            <small>Today</small>
+          </div>
         </div>
-        <div class="detail-content" id="detail-content" hidden></div>
-      </aside>
+
+        <div class="feed-panel">
+          <div class="feed-toolbar">
+            <div class="search">
+              <svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="search" placeholder="Search name, number, issue..." />
+            </div>
+            <span class="view-label">View: <span id="view-label">All</span></span>
+          </div>
+
+          <div class="feed" id="feed">
+            <div class="empty-feed">
+              <div class="empty-mark">📞</div>
+              <div class="empty-text">
+                <h2>No calls yet</h2>
+                <p>When callers reach Seda, their calls will appear here with transcripts, summaries, and booking status.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="detail" id="detail">
+        <div class="detail-header">
+          <div class="detail-header-left">
+            <div class="detail-avatar">
+              <div class="avatar type-standard">A</div>
+            </div>
+            <div class="detail-title">
+              <h2 id="detail-caller-name">Caller name</h2>
+              <div class="detail-subline" id="detail-caller-number">+1 (555) 000-0000</div>
+            </div>
+            <button class="detail-close" id="detail-close" aria-label="Close details">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="detail-chips">
+            <span class="chip type-standard">Standard</span>
+            <span class="chip status-booked">Booked</span>
+          </div>
+        </div>
+
+        <div class="detail-content">
+          <div class="detail-section">
+            <div class="section-label">Summary</div>
+            <p class="summary-text" id="detail-summary">No summary available.</p>
+          </div>
+          <div class="detail-section">
+            <div class="section-label">Caller details</div>
+            <div class="detail-grid">
+              <div class="detail-field">
+                <div class="detail-field dt">Caller name</div>
+                <dd id="detail-caller-name-full">—</dd>
+              </div>
+              <div class="detail-field">
+                <div class="detail-field dt">Callback number</div>
+                <dd id="detail-callback">—</dd>
+              </div>
+              <div class="detail-field wide">
+                <div class="detail-field dt">Service address</div>
+                <dd id="detail-address">—</dd>
+              </div>
+              <div class="detail-field">
+                <div class="detail-field dt">Appliance</div>
+                <dd id="detail-appliance">—</dd>
+              </div>
+              <div class="detail-field">
+                <div class="detail-field dt">Brand</div>
+                <dd id="detail-brand">—</dd>
+              </div>
+              <div class="detail-field">
+                <div class="detail-field dt">Issue</div>
+                <dd id="detail-issue">—</dd>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <div class="section-label">Transcript</div>
+            <div class="transcript" id="detail-transcript">
+              <div class="turn agent">
+                <span class="turn-role">Agent</span>
+                <div class="turn-bubble">Thanks for calling AI Calling Agency, this is Seda. How can I help?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="action-button">Take notes</button>
+            <button class="action-button">Add tag</button>
+            <button class="action-button">Export transcript</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="call-dialog" id="call-dialog">
+        <div class="call-inner">
+          <button class="dialog-close" id="dialog-close">&times;</button>
+          <div class="call-avatar" id="call-avatar">
+            <span>A</span>
+            <div class="sound-bars">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="call-info">
+            <h2 id="dialog-caller-name">Caller name</h2>
+            <div class="call-status" id="dialog-status">Connecting...</div>
+            <div class="call-timer" id="call-timer">0:00</div>
+          </div>
+          <div class="call-name">
+            <span>Enter caller name</span>
+            <input type="text" id="call-name-input" placeholder="Name" />
+          </div>
+          <div class="call-error" id="call-error"></div>
+          <div class="call-actions">
+            <button class="primary-button" id="call-btn-book">Book service call</button>
+            <button class="secondary-button" id="call-btn-message">Take message</button>
+            <button class="danger-button" id="call-btn-spam">Mark as spam</button>
+          </div>
+          <div class="call-note">The agent is speaking with the caller. Fill in details as they come in.</div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
     </div>
 
-    <dialog class="call-dialog" id="call-dialog">
-      <div class="call-inner">
-        <button class="dialog-close" id="close-call" type="button" aria-label="Close">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-        <div class="call-avatar" id="call-avatar">
-          <span>G</span>
-          <div class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <p class="eyebrow dark">FixCall receptionist</p>
-        <h2 id="call-title">Call Grace</h2>
-        <p class="call-status" id="call-status">Start a browser call to test the real agent.</p>
-        <div class="call-timer" id="call-timer">00:00</div>
-        <label class="call-name" id="call-name-wrap">
-          <span>Your name (optional)</span>
-          <input id="call-name" type="text" maxlength="80" placeholder="e.g. Jordan Lee" autocomplete="name" />
-        </label>
-        <p class="call-error" id="call-error" role="alert"></p>
-        <div class="call-actions">
-          <button class="primary-button" id="start-call" type="button">Start call</button>
-          <button class="danger-button" id="end-call" type="button" hidden>End call</button>
-          <button class="secondary-button" id="done-call" type="button" hidden>Done</button>
-        </div>
-        <p class="call-note">Use headphones. The agent answers exactly as it would on the business line. Your call appears in the inbox when it ends.</p>
-      </div>
-    </dialog>
-
-    <dialog class="call-dialog" id="login-dialog">
-      <div class="call-card-inner">
-        <h2>Admin login</h2>
-        <p class="call-status" id="login-status">Enter the admin password.</p>
-        <label class="call-name"><span>Password</span><input id="login-password" type="password" /></label>
-        <p class="call-error" id="login-error" role="alert"></p>
-        <div class="call-actions">
-          <button class="button primary" id="login-submit" type="button">Sign in</button>
-        </div>
-      </div>
-    </dialog>
-
-    <dialog class="call-dialog" id="persona-dialog">
-      <div class="call-card-inner">
-        <h2>Persona settings</h2>
-        <p class="call-status" id="persona-status">Edit Grace's tone and business facts.</p>
-        <label class="call-name"><span>Warmth</span>
-          <select id="persona-warmth">
-            <option value="warm">Warm</option>
-            <option value="professional">Professional</option>
-            <option value="casual">Casual</option>
-          </select>
-        </label>
-        <label class="call-name"><span>Task focus</span>
-          <select id="persona-task-focus">
-            <option value="task_focused">Task focused</option>
-            <option value="balanced">Balanced</option>
-            <option value="conversational">Conversational</option>
-          </select>
-        </label>
-        <label class="call-name"><span>Business facts (JSON)</span><textarea id="persona-facts" rows="5"></textarea></label>
-        <label class="call-name"><span>Prompt additions</span><textarea id="persona-additions" rows="5"></textarea></label>
-        <p class="call-error" id="persona-error" role="alert"></p>
-        <div class="call-actions">
-          <button class="button secondary" id="persona-preview" type="button">Preview prompt</button>
-          <button class="button primary" id="persona-apply" type="button">Apply to agent</button>
-          <button class="button secondary" id="persona-close" type="button">Close</button>
-        </div>
-        <pre id="persona-preview-output" style="white-space:pre-wrap;max-height:220px;overflow:auto;"></pre>
-      </div>
-    </dialog>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/voice-call.js" defer></script>
-    <script type="module" src="/app.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>
