@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>AI Calling Agency — Never Miss a Call</title>
-    <meta name="description" content="AI voice receptionist for call centers. Armenian, Russian, English. Book jobs, handle warranty, block spam. 24/7." />
+    <meta name="description" content="AI voice receptionist for call centers. Armenian, Russian, English. Book jobs, handle warranty, block spam — 24/7." />
     <link rel="icon" href="/favicon.svg" type="image/svg+image" />
     <link rel="stylesheet" href="/landing.css" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
   </head>
   <body>
+    <!-- Skip to content -->
+    <a href="#scenarios" class="skip-link">Skip to content</a>
+
     <!-- WebGL voice orb -->
     <canvas id="voice-orb" class="voice-orb"></canvas>
 
@@ -28,6 +31,18 @@
         <a href="/inbox" class="nav-btn">Admin Inbox</a>
       </nav>
       <button class="nav-cta" onclick="scrollToSection('#pilot')">Start Free Pilot</button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#scenarios">Scenarios</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Live Demo</a>
+        <a href="/inbox">Admin Inbox</a>
+      </div>
     </header>
 
     <!-- Hero -->
@@ -216,10 +231,10 @@
         <h2 class="pilot-title">Ready to stop missing calls?</h2>
         <p class="pilot-sub">Start a free 1–2 week pilot. We'll set up Seda for your call center, forward a line, and deliver transcripts + Telegram alerts after every call.</p>
         <form class="pilot-form" onsubmit="event.preventDefault()">
-          <input type="text" placeholder="Your name" required />
-          <input type="email" placeholder="Work email" required />
-          <input type="tel" placeholder="Phone number" required />
-          <input type="text" placeholder="Call center name" required />
+          <input type="text" placeholder="Your name" required autocomplete="name" />
+          <input type="email" placeholder="Work email" required autocomplete="email" />
+          <input type="tel" placeholder="Phone number" required autocomplete="tel" />
+          <input type="text" placeholder="Call center name" required autocomplete="organization" />
           <button type="submit" class="pilot-btn">Request Free Pilot</button>
         </form>
       </div>
