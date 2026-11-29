@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build && npm run migrate",
+  "buildCommand": "npm run build",
   "functions": {
     "src/server.mjs": {
       "maxDuration": 60
