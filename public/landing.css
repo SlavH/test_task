@@ -13,9 +13,11 @@
   --accent-cyan: #1F4BFF;
   --accent-lime: #84cc16;
   --accent-apricot: #FF9A4D;
+  --accent-magenta: #d946ef;
   --accent-glass: rgba(217, 70, 239, 0.15);
   --shadow-glow: 0 0 40px rgba(217, 70, 239, 0.2);
   --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --gradient-text: linear-gradient(135deg, #d946ef 0%, #84cc16 50%, #06b6d4 100%);
 }
 
 * {
@@ -118,7 +120,6 @@ body {
 .logo-a.glow {
   filter: blur(20px);
   opacity: 0.4;
-  filter: blur(20px);
 }
 
 .glyph-container {
@@ -276,6 +277,7 @@ body {
   box-shadow: 0 0 50px rgba(217, 70, 239, 0.4);
 }
 
+/* Mobile menu button */
 .mobile-menu-btn {
   display: none;
   flex-direction: column;
