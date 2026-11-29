@@ -1,5 +1,5 @@
 /* AI Calling Agency — Landing Page Styles (Direction 3: Shader Studio) */
-/* Dark mode, glassmorphism, WebGL shader accents */
+/* Bland AI–inspired: dark mode, glassmorphism, WebGL shader accents */
 
 :root {
   --bg-dark: #050505;
@@ -12,7 +12,6 @@
   --accent-lime: #84cc16;
   --accent-cyan: #06b6d4;
   --accent-glass: rgba(217, 70, 239, 0.15);
-  --gradient-text: linear-gradient(135deg, #d946ef 0%, #84cc16 50%, #06b6d4 100%);
   --shadow-glow: 0 0 40px rgba(217, 70, 239, 0.2);
   --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -81,6 +80,14 @@ body {
   font-weight: 800;
   font-size: 0.85rem;
   box-shadow: var(--shadow-glow);
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
 .nav-links {
@@ -350,6 +357,51 @@ body {
   margin-top: 1rem;
 }
 
+/* Features bento */
+.features {
+  padding: 8rem 1rem;
+  background: rgba(15, 23, 42, 0.2);
+}
+
+.feature-bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(16px);
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  border-color: var(--accent-magenta);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.feature-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.feature-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
 /* Pricing */
 .pricing {
   padding: 8rem 1rem;
@@ -474,6 +526,49 @@ body {
 .card-btn-primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 0 50px rgba(217, 70, 239, 0.5);
+}
+
+.comparison {
+  max-width: 900px;
+  margin: 4rem auto 0;
+}
+
+.comparison h3 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+}
+
+.comparison th {
+  background: rgba(217, 70, 239, 0.1);
+  color: var(--accent-magenta);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.comparison td {
+  padding: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.comparison tr:last-child td {
+  border-bottom: 0;
 }
 
 /* Demo */

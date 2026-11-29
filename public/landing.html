@@ -12,7 +12,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
   </head>
   <body>
-    <!-- Audio waveform visualizer canvas -->
+    <!-- WebGL voice orb -->
     <canvas id="voice-orb" class="voice-orb"></canvas>
 
     <header class="site-header">
@@ -21,7 +21,8 @@
         <div class="logo-text">AI Calling Agency</div>
       </div>
       <nav class="nav-links">
-        <a href="#features">Scenarios</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#demo">Live Demo</a>
         <a href="/inbox" class="nav-btn">Admin Inbox</a>
@@ -37,7 +38,7 @@
         <p class="hero-sub">Seda answers in Armenian, Russian, and English. Qualifies callers, books service calls, handles warranty, takes messages, blocks spam — 24/7.</p>
         <div class="hero-actions">
           <button class="hero-btn primary" onclick="scrollToSection('#pilot')">Start Free Pilot</button>
-          <button class="hero-btn ghost" onclick="scrollToSection('#demo')">Try Seda</button>
+          <button class="hero-btn ghost" onclick="startDemoCall()">Talk to Seda</button>
         </div>
         <div class="hero-stats">
           <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">never sleeps</span></div>
@@ -48,7 +49,7 @@
     </section>
 
     <!-- Call scenarios (scroll morph) -->
-    <section id="features" class="scenarios">
+    <section id="scenarios" class="scenarios">
       <h2 class="section-title">How Seda Handles Every Call</h2>
       <div class="scenario-scroll">
         <div class="scenario-card standard" data-scenario="standard">
@@ -98,6 +99,43 @@
       </div>
     </section>
 
+    <!-- Features bento -->
+    <section id="features" class="features">
+      <h2 class="section-title">Everything a Call Center Needs</h2>
+      <div class="feature-bento">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <div class="feature-name">24/7 Answering</div>
+          <div class="feature-desc">Seda answers every call, day or night. No voicemail, no missed leads.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💵</div>
+          <div class="feature-name">$99 Fee Gate</div>
+          <div class="feature-desc">Server-enforced fee acceptance before any booking. Caller must say yes clearly.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <div class="feature-name">Warranty Detection</div>
+          <div class="feature-desc">Only LG, Samsung, GE — and only if the caller raises warranty first.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚫</div>
+          <div class="feature-name">Spam Block</div>
+          <div class="feature-desc">Sales and robocalls get a polite refusal and immediate hang-up. No message taken.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-name">Telegram Alerts</div>
+          <div class="feature-desc">Every call summary lands in Telegram with a direct link to the inbox.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <div class="feature-name">3 Languages</div>
+          <div class="feature-desc">Armenian, Russian, English — one agent, all your callers.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- Pricing -->
     <section id="pricing" class="pricing">
       <h2 class="section-title">Simple Pricing</h2>
@@ -142,9 +180,22 @@
           <button class="card-btn">Contact Sales</button>
         </div>
       </div>
+      <div class="comparison">
+        <h3>AI Calling Agency vs. Human Receptionist</h3>
+        <table>
+          <thead><tr><th></th><th>Human Receptionist</th><th>Seda AI Agent</th></tr></thead>
+          <tbody>
+            <tr><td>Availability</td><td>Business hours</td><td>24/7</td></tr>
+            <tr><td>Cost per call</td><td>$2.00–$5.00</td><td>$0.10–$0.20</td></tr>
+            <tr><td>Missed calls</td><td>Common</td><td>Never</td></tr>
+            <tr><td>Consistency</td><td>Varies</td><td>Always follows script</td></tr>
+            <tr><td>Languages</td><td>1–2</td><td>3+</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- Live demo -->
+    <!-- Live Demo -->
     <section id="demo" class="demo">
       <h2 class="section-title">Try Seda Live</h2>
       <div class="demo-card">

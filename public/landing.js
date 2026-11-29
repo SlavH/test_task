@@ -1,7 +1,7 @@
 /* AI Calling Agency — Landing Page JavaScript (Direction 3: Shader Studio) */
 /* WebGL voice orb, scroll interactions, form handling */
 
-// --- Voice Orb (Three.js) ---
+/* --- Voice Orb (Three.js) --- */
 function initVoiceOrb() {
   const canvas = document.getElementById('voice-orb');
   if (!canvas) return;
@@ -12,7 +12,6 @@ function initVoiceOrb() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  // Sphere geometry with noise displacement
   const geometry = new THREE.IcosahedronGeometry(1.2, 3);
   const material = new THREE.MeshStandardMaterial({
     color: 0xd946ef,
@@ -23,7 +22,6 @@ function initVoiceOrb() {
   const mesh = new THREE.Mesh(geometry, material);
   scene.add(mesh);
 
-  // Point light
   const light = new THREE.PointLight(0x84cc16, 2, 10);
   light.position.set(2, 2, 2);
   scene.add(light);
@@ -41,7 +39,6 @@ function initVoiceOrb() {
     requestAnimationFrame(animate);
     time += 0.01;
 
-    // Animate mesh: subtle rotation and vertex displacement
     mesh.rotation.x = time * 0.2;
     mesh.rotation.y = time * 0.3;
     mesh.rotation.z = time * 0.1;
@@ -60,7 +57,6 @@ function initVoiceOrb() {
 
   animate();
 
-  // Handle resize
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -68,7 +64,7 @@ function initVoiceOrb() {
   });
 }
 
-// --- Scroll morph animation ---
+/* --- Scroll morph animation --- */
 function initScrollMorph() {
   const cards = document.querySelectorAll('.scenario-card');
 
@@ -92,7 +88,7 @@ function initScrollMorph() {
   });
 }
 
-// --- Demo call button ---
+/* --- Demo call button --- */
 function startDemoCall() {
   const btn = document.querySelector('.demo-btn');
   const status = document.querySelector('.demo-status');
@@ -116,7 +112,7 @@ function startDemoCall() {
   }, 2000);
 }
 
-// --- Pilot form ---
+/* --- Pilot form --- */
 function initPilotForm() {
   const form = document.querySelector('.pilot-form');
   if (!form) return;
@@ -139,7 +135,7 @@ function initPilotForm() {
   });
 }
 
-// --- Smooth scroll helper ---
+/* --- Smooth scroll helper --- */
 function scrollToSection(selector) {
   const el = document.querySelector(selector);
   if (el) {
@@ -147,13 +143,12 @@ function scrollToSection(selector) {
   }
 }
 
-// --- Initialize everything ---
+/* --- Initialize everything --- */
 document.addEventListener('DOMContentLoaded', () => {
   initVoiceOrb();
   initScrollMorph();
   initPilotForm();
 
-  // Expose startDemoCall globally for inline handlers
   window.startDemoCall = startDemoCall;
   window.scrollToSection = scrollToSection;
 });
