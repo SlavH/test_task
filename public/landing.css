@@ -1,10 +1,10 @@
 /* AI Calling Agency — Landing Page Styles */
 /* Direction 3: Shader Studio — Dark mode, glassmorphism, WebGL shader accents */
-/* Design: "Voice Made Visible" (Ձայնը՝ տեսանելի) */
+/* "Voice Made Visible" (Ձայնը՝ տեսանելի) */
 
 :root {
   --bg-dark: #050B1F;
-  --bg-card: rgba(10, 26, 74, 0.6);
+  --bg-card: rgba(15, 23, 42, 0.6);
   --glass-bg: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.1);
   --text-primary: #ffffff;
@@ -14,8 +14,8 @@
   --accent-sky: #4DA3FF;
   --accent-ice: #CFE8FF;
   --accent-apricot: #FF9A4D;
-  --accent-glass: rgba(31, 75, 255, 0.15);
-  --shadow-glow: 0 0 40px rgba(31, 75, 255, 0.2);
+  --accent-glass: rgba(217, 70, 239, 0.15);
+  --shadow-glow: 0 0 40px rgba(217, 70, 239, 0.2);
   --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -171,7 +171,7 @@ body {
 
 .nav-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 50px rgba(31, 75, 255, 0.4);
+  box-shadow: 0 0 50px rgba(217, 70, 239, 0.4);
 }
 
 .mobile-menu-btn {
@@ -606,7 +606,7 @@ section[id] {
 
 .card-btn-primary {
   background: var(--gradient-text);
-  color: #050B1F;
+  color: #050505;
   box-shadow: var(--shadow-glow);
 }
 

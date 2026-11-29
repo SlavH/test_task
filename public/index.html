@@ -1,38 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <title>Seda AI — AI Voice Receptionist for Armenian Call Centers</title>
-  <meta name="description" content="AI voice agent for Armenian call centers. 24/7 answering, booking, warranty handling, spam blocking in Armenian, Russian, and English." />
+  <meta name="description" content="AI voice receptionist for call centers. Answer calls 24/7, book appointments, handle warranty, block spam — in Armenian, Russian, and English." />
   <link rel="icon" href="/favicon.svg" type="image/svg+image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/landing.css" />
+  <link rel="stylesheet" href="/typography.css" />
 </head>
 <body class="no-js">
   <!-- Preloader -->
   <div id="preloader" class="preloader">
     <div class="preloader-bg"></div>
-    <div class="glyph-container" id="glyph-container">
-      <div class="glyph">Ա</div>
-      <div class="glyph">Б</div>
-      <div class="glyph">Գ</div>
-      <div class="glyph">Դ</div>
-      <div class="glyph">Ե</div>
-      <div class="glyph">Զ</div>
-      <div class="glyph">Է</div>
-      <div class="glyph">Ը</div>
+    <div class="preloader-content">
+      <div class="logo-assembling">
+        <div class="logo-a"></div>
+        <div class="logo-a glow"></div>
+      </div>
+      <div class="glyph-container" id="glyph-container">
+        <div class="glyph">Ա</div>
+        <div class="glyph">Բ</div>
+        <div class="glyph">Գ</div>
+        <div class="glyph">Դ</div>
+        <div class="glyph">Ե</div>
+        <div class="glyph">Զ</div>
+        <div class="glyph">Է</div>
+        <div class="glyph">Ը</div>
+      </div>
+      <div class="preloader-progress">
+        <div class="preloader-bar"></div>
+      </div>
     </div>
-    <div class="logo-assembling">
-      <div class="logo-a"></div>
-    </div>
-    <div class="preloader-progress">
-      <div class="preloader-bar"></div>
-    </div>
-    <p class="preloader-text">Initializing Seda AI Voice Agent...</p>
   </div>
 
   <!-- Language Switcher -->
@@ -71,7 +74,7 @@
       </div>
     </header>
 
-    <!-- Hero Scene -->
+    <!-- Scene 01: Hero -->
     <section id="hero" class="hero">
       <div class="hero-bg">
         <video class="hero-video" autoplay muted loop playsinline>
@@ -95,7 +98,7 @@
       </div>
       <div class="hero-3d">
         <div class="hero-sculpture">
-          <img src="/assets/images/Sculpture-Hero-3D_050b60ae.jpg" alt="Grace AI Voice Agent 3D sculpture" class="hero-sculpture-img" />
+          <img src="/assets/images/Sculpture-Hero-3D_050b60ae.jpg" alt="Seda AI Voice Agent 3D sculpture" class="hero-sculpture-img" />
         </div>
       </div>
     </section>
@@ -107,47 +110,47 @@
         <h2 class="section-title">Every Missed Call Is Lost Revenue</h2>
       </div>
       <div class="scenario-scroll">
-        <div class="scenario-card chaos" data-scenario="standard">
-          <div class="scenario-badge">Problem</div>
-          <div class="scenario-title">Callers Hang Up Waiting</div>
+        <div class="scenario-card standard" data-scenario="standard">
+          <div class="scenario-badge">Standard Repair</div>
+          <div class="scenario-title">Dishwasher leaking</div>
           <div class="scenario-flow">
-            <div class="flow-step">Long hold times frustrate callers</div>
-            <div class="flow-step">Agents overwhelmed by volume</div>
-            <div class="flow-step">Leads go cold waiting</div>
-            <div class="flow-step">Revenue walks out the door</div>
+            <div class="flow-step">Capture name, callback, address</div>
+            <div class="flow-step">Quote $99 fee</div>
+            <div class="flow-step">Get clear yes</div>
+            <div class="flow-step">Book job</div>
           </div>
-          <div class="scenario-outcome">Lost revenue every hour</div>
+          <div class="scenario-outcome">Booked · Fee accepted</div>
         </div>
         <div class="scenario-card warranty" data-scenario="warranty">
-          <div class="scenario-badge">Problem</div>
-          <div class="scenario-title">No 24/7 Coverage</div>
+          <div class="scenario-badge">Warranty (Covered)</div>
+          <div class="scenario-title">Samsung fridge under warranty</div>
           <div class="scenario-flow">
-            <div class="flow-step">After-hours calls go unanswered</div>
-            <div class="flow-step">Weekend inquiries disappear</div>
-            <div class="flow-step">Competitors capture the lead</div>
-            <div class="flow-step">Reputation suffers</div>
+            <div class="flow-step">Caller raises warranty</div>
+            <div class="flow-step">Verify LG/Samsung/GE</div>
+            <div class="flow-step">Fee waived</div>
+            <div class="flow-step">Book warranty job</div>
           </div>
-          <div class="scenario-outcome">Lost revenue every hour</div>
+          <div class="scenario-outcome">Booked · Fee waived</div>
         </div>
         <div class="scenario-card rep" data-scenario="rep">
-          <div class="scenario-badge">Problem</div>
-          <div class="scenario-title">Warranty Company Chaos</div>
+          <div class="scenario-badge">Warranty Company</div>
+          <div class="scenario-title">American Home Shield rep</div>
           <div class="scenario-flow">
-            <div class="flow-step">Work orders pile up</div>
-            <div class="flow-step">Representatives can't keep up</div>
-            <div class="flow-step">Messages get lost</div>
-            <div class="flow-step">Customers churn</div>
+            <div class="flow-step">Take message</div>
+            <div class="flow-step">Name, company, callback</div>
+            <div class="flow-step">Job details</div>
+            <div class="flow-step">No booking, no fee</div>
           </div>
           <div class="scenario-outcome">Message taken</div>
         </div>
         <div class="scenario-card spam" data-scenario="spam">
           <div class="scenario-badge">Spam / Sales</div>
-          <div class="scenario-title">Spam Wastes Time</div>
+          <div class="scenario-title">Solar panel deal</div>
           <div class="scenario-flow">
-            <div class="flow-step">Robocalls waste agent time</div>
-            <div class="flow-step">Sales pitches waste resources</div>
-            <div class="flow-step">Real customers wait longer</div>
-            <div class="flow-step">Productivity dies</div>
+            <div class="flow-step">Identify as spam</div>
+            <div class="flow-step">Polite refusal</div>
+            <div class="flow-step">End call</div>
+            <div class="flow-step">No booking, no message</div>
           </div>
           <div class="scenario-outcome">Call ended</div>
         </div>
