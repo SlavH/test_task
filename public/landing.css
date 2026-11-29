@@ -11,8 +11,7 @@
   --text-secondary: rgba(255, 255, 255, 0.6);
   --text-muted: rgba(255, 255, 255, 0.4);
   --accent-cyan: #1F4BFF;
-  --accent-sky: #4DA3FF;
-  --accent-ice: #CFE8FF;
+  --accent-lime: #84cc16;
   --accent-apricot: #FF9A4D;
   --accent-glass: rgba(217, 70, 239, 0.15);
   --shadow-glow: 0 0 40px rgba(217, 70, 239, 0.2);
@@ -56,16 +55,125 @@ body {
   top: 10px;
 }
 
-/* Voice orb canvas */
-.voice-orb {
+/* Preloader */
+.preloader {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
+  background: var(--bg-dark);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease;
+}
+
+.preloader-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-dark);
   z-index: -1;
-  opacity: 0.3;
-  pointer-events: none;
+}
+
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.logo-assembling {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 2rem;
+}
+
+.logo-a {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-text);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #050B1F;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-glow);
+  animation: logoRotate 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.logo-a.glow {
+  filter: blur(20px);
+  opacity: 0.4;
+  filter: blur(20px);
+}
+
+@keyframes logoRotate {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 0.8; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+.glyph-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.glyph {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.3);
+  transition: color 0.3s ease;
+}
+
+.preloader-progress {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin-top: 2rem;
+  overflow: hidden;
+}
+
+.preloader-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--gradient-text);
+  animation: progress 2s ease-in-out forwards;
+}
+
+@keyframes progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.preloader-text {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@keyframes logoRotate {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 0.8; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
 }
 
 /* Header */
@@ -174,7 +282,6 @@ body {
   box-shadow: 0 0 50px rgba(217, 70, 239, 0.4);
 }
 
-/* Mobile menu button */
 .mobile-menu-btn {
   display: none;
   flex-direction: column;
