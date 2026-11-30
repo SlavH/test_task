@@ -66,6 +66,10 @@ export function loadConfig(env = process.env) {
     finalizeOrphans: bool(env.FINALIZE_ORPHANS, true),
     maxWebCallNameLength: 80,
     telegramWebhookSecret: env.TELEGRAM_WEBHOOK_SECRET || "",
+    // Twilio (replaces Retell phone number)
+    twilioAccountSid: env.TWILIO_ACCOUNT_SID || "",
+    twilioAuthToken: env.TWILIO_AUTH_TOKEN || "",
+    twilioPhoneNumber: env.TWILIO_PHONE_NUMBER || "",
     // Gemini LLM (replaces Retell LLM)
     geminiApiKey: env.GEMINI_API_KEY || "",
     geminiModel: env.GEMINI_MODEL || "gemini-3.8-flash",
