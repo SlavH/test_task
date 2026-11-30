@@ -17,6 +17,7 @@ import {
 } from "./retell.mjs";
 import { statsForNotifications } from "./store.mjs";
 import { answerTelegramCommand, sendTelegramMessage } from "./telegram.mjs";
+import { VoiceAgent } from "./voice-agent.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "..", "public");
@@ -686,6 +687,51 @@ export function createApp({
     }
     return res.status(500).send("Internal server error");
   });
+
+  // Initialize Gemini voice agent (Option B: custom LLM pipeline)
+  const voiceAgent = new VoiceAgent({ config, store, notificationService });
+
+  // Voice agent response endpoint: STT text -> Gemini LLM -> TTS audio
+  app.post(
+    "/api/voice/respond",
+    createRateLimiter(config),
+    asyncRoute(async (req, res) => {
+      const { text, conversationHistory = [], language } = req.body || {};
+      if (!text) {
+        return res.status(400).json({ error: "text_required" });
+      }
+      try {
+        const result = await voiceAgent.processTurn({
+          callerTranscript: text,
+          conversationHistory,
+          language,
+        });
+        res.json({
+          text: result.text,
+          language: result.language,
+          hasAudio: Boolean(result.audio),
+          audioBase64: result.audio ? result.audio.toString("base64") : null,
+        });
+      } catch (error) {
+        logger.error("Voice agent respond error", error);
+        res.status(500).json({ error: "voice_agent_error", message: error.message });
+      }
+    }),
+  );
+
+  app.get(
+    "/api/voice/status",
+    asyncRoute(async (req, res) => {
+      res.json({
+        mode: config.voiceAgentMode,
+        llm: "gemini",
+        stt: "groq-whisper",
+        tts: config.ttsProvider,
+        language: config.defaultLanguage,
+        agentConfigured: Boolean(config.geminiApiKey),
+      });
+    }),
+  );
 
   return app;
 }
