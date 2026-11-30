@@ -2,7 +2,7 @@
 
 A production-shaped AI phone receptionist for **FixCall Appliance Repair**, with a Telegram-style call inbox for the office.
 
-The agent is **Grace**. She handles standard repair calls, covered warranty calls, home warranty company handoffs, and spam. After every call, she writes a structured summary to the inbox and sends the same summary to Telegram.
+The agent is **Seda**. She handles standard repair calls, covered warranty calls, home warranty company handoffs, and spam. She speaks Armenian, Russian, and English. After every call, she writes a structured summary to the inbox and sends the same summary to Telegram.
 
 ## What is included
 
@@ -35,7 +35,7 @@ The booking function is idempotent per call. A caller is never told they are boo
 Caller / browser
       |
       v
-Retell voice agent (Grace)
+Retell voice agent (Seda)
       |  custom tools + signed webhooks
       v
 Node 22 / Express server
@@ -118,7 +118,7 @@ Use the generated `https://...trycloudflare.com` URL:
 PUBLIC_BASE_URL=https://your-tunnel.trycloudflare.com npm run provision
 ```
 
-The script creates a new agent named **FixCall - Grace**, publishes it, and prints:
+The script creates a new agent named **AI Calling Agency - Seda**, publishes it, and prints:
 
 ```text
 RETELL_AGENT_ID=agent_...
@@ -128,7 +128,7 @@ Add that value to `.env`. Re-running the script updates the same agent instead o
 
 The provisioned agent uses:
 
-- Voice: ElevenLabs **Grace**, American female, middle-aged.
+- Voice: OpenAI Nova with tts-1 (supports Armenian, Russian, English).
 - Speed: 0.97 with dynamic speed.
 - Responsiveness: 0.82.
 - Interruption sensitivity: 0.88.
@@ -169,7 +169,7 @@ The **Test the voice agent** button starts a real Retell web call from the brows
 - Browser calls are rate-limited per IP.
 - The inbox updates when Retell sends `call_ended` and `call_analyzed`.
 
-A Retell phone number can be attached to Grace for inbound and outbound calls. Keep the same webhook and tool URLs when reprovisioning so the number stays bound to the latest agent version.
+A Retell phone number can be attached to Seda for inbound and outbound calls. Keep the same webhook and tool URLs when reprovisioning so the number stays bound to the latest agent version.
 
 
 
@@ -195,7 +195,7 @@ Call recordings are linked only when Retell returns a recording URL. Access to R
 - **Auth**: Password-protected admin login with signed sessions and CSRF tokens. Auth can be disabled in local dev by leaving `DASHBOARD_PASSWORD` empty.
 - **Notes & tags**: Add internal notes and tags to calls for follow-up tracking.
 - **Export**: Download call history as JSON via `GET /api/admin/export`.
-- **Persona settings**: Tune Grace’s warmth/task focus, add business facts/prompt additions, preview the full prompt, and apply updates directly to the Retell agent.
+- **Persona settings**: Tune Seda’s warmth/task focus, add business facts/prompt additions, preview the full prompt, and apply updates directly to the Retell agent.
 - **Telegram resend**: Manually resend or refresh Telegram notifications for a call.
 
 ## API

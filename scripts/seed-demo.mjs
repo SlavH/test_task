@@ -28,7 +28,7 @@ const demos = [
     status: "booked",
     feeAccepted: true,
     language: [
-      ["agent", "Thanks for calling FixCall Appliance Repair, this is Grace. How can I help?"],
+      ["agent", "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"],
       ["user", "Hi, my dishwasher is leaking water all over the kitchen floor."],
       ["agent", "Oh no, I'm sorry to hear that. What brand is the dishwasher?"],
       ["user", "It's a Whirlpool."],
@@ -64,7 +64,7 @@ const demos = [
     status: "booked",
     feeAccepted: null,
     language: [
-      ["agent", "Thanks for calling FixCall Appliance Repair, this is Grace. How can I help?"],
+      ["agent", "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"],
       ["user", "My Samsung fridge isn't cooling. The freezer is fine but the bottom is warm."],
       ["agent", "I'm sorry, that's frustrating. Is the refrigerator still under warranty?"],
       ["user", "Yes, it's covered under my home warranty."],
@@ -97,7 +97,7 @@ const demos = [
     type: "warranty_company",
     status: "message_taken",
     language: [
-      ["agent", "Thanks for calling FixCall Appliance Repair, this is Grace. How can I help?"],
+      ["agent", "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"],
       ["user", "Hi, this is Denise from American Home Shield. I'm calling in a work order."],
       ["agent", "Hi Denise. I can take the details for the team. What's the best callback number for you?"],
       ["user", "800-555-0117, extension 204."],
@@ -123,7 +123,7 @@ const demos = [
     type: "spam",
     status: "spam",
     language: [
-      ["agent", "Thanks for calling FixCall Appliance Repair, this is Grace. How can I help?"],
+      ["agent", "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"],
       ["user", "Hi, I'm calling about a limited-time solar incentive for your business."],
       ["agent", "Sorry, I can't help with that."],
       ["agent", "Goodbye."],
@@ -146,7 +146,7 @@ const demos = [
     status: "declined_fee",
     feeAccepted: false,
     language: [
-      ["agent", "Thanks for calling FixCall Appliance Repair, this is Grace. How can I help?"],
+      ["agent", "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"],
       ["user", "My dryer is taking forever to dry clothes. It's a Maytag."],
       ["agent", "How many cycles does it usually take now?"],
       ["user", "Two or three. It used to be one."],
