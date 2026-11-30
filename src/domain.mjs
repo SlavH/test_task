@@ -482,14 +482,13 @@ export function buildNotification({
     firstNonEmpty(message?.company, custom.company_name),
     160,
   );
-  const appliance = cleanString(
+  const appliance = normalizeAppliance(
     firstNonEmpty(
       booking?.appliance_type,
       custom.appliance_type,
       custom.appliance,
       call.appliance,
     ),
-    160,
   );
   const brand = normalizeBrand(
     firstNonEmpty(booking?.appliance_brand, custom.appliance_brand, custom.brand),
