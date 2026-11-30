@@ -32,6 +32,8 @@ export class GeminiCallProcessor {
     const analysisPrompt = `
 You are an expert call center analyst. Analyze the following phone call transcript in ${language}.
 
+IMPORTANT: Callers may use accented, non-standard, or colloquial pronunciations of appliance names — especially Armenian speakers who may say things like "Khaladzelnik", "Xalandek", "Hala Zennik", or other phonetic variations for common appliances like refrigerator, washing machine, oven, etc. You must understand these accented pronunciations and normalize them to the correct standard appliance type (e.g., "refrigerator", "washing machine"). Do not require exact spelling — understand the intent from context.
+
 Transcript:
 ${conversationText}
 
@@ -39,6 +41,8 @@ Provide analysis in JSON format with these fields:
 - call_type: "standard" | "warranty" | "warranty_company" | "spam" | "other"
 - caller_mood: "positive" | "neutral" | "negative" | "frustrated"
 - outcome: "booked" | "message_taken" | "declined_fee" | "no_booking" | "spam"
+- appliance_type: normalized standard appliance name (e.g., "refrigerator", "washing machine", "oven", "dishwasher") — recognize accented pronunciations
+- brand_mentioned: string | null — recognize brand names even if mispronounced
 - key_points: array of 3-5 brief bullet points
 - action_items: array of follow-up actions needed
 - summary_armenian: 2-3 sentence summary in Armenian
@@ -46,7 +50,6 @@ Provide analysis in JSON format with these fields:
 - fee_mentioned: boolean
 - fee_accepted: boolean | null
 - warranty_mentioned: boolean
-- brand_mentioned: string | null
 `;
 
     let geminiAnalysis = null;

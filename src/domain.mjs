@@ -41,17 +41,6 @@ const BRAND_ALIASES = {
   GE: ["ge", "general electric", "general electrics", "ge appliances"],
 };
 
-// Armenian colloquial / accented appliance terms heard on calls
-// "Khaladzelnik" / "Xalandek" / "Hala Zennik" = refrigerator (common Armenian pronunciation)
-export const APPLIANCE_ALIASES = {
-  refrigerator: [
-    "refrigerator", "fridge", "freezer",
-    "khaladzelnik", "xalandek", "x-a-l-a-n-d-e-k",
-    "hala zennik", "halazennik", "hala-zennik",
-    "íróğıotn", "iryotn", "irriguotn",
-  ],
-};
-
 export function cleanString(value, max = 300) {
   return String(value ?? "")
     .replace(/\s+/g, " ")
@@ -69,25 +58,6 @@ export function normalizeBrand(value) {
   }
   if (!brand) return "Unknown";
   return brand
-    .split(" ")
-    .map((part) =>
-      part.length <= 3 && part === part.toUpperCase()
-        ? part
-        : part.charAt(0).toUpperCase() + part.slice(1),
-    )
-    .join(" ");
-}
-
-export function normalizeAppliance(value) {
-  const appliance = cleanString(value, 80);
-  const lower = appliance.toLowerCase();
-  for (const [canonical, aliases] of Object.entries(APPLIANCE_ALIASES)) {
-    if (aliases.some((alias) => lower === alias || lower.includes(alias))) {
-      return canonical;
-    }
-  }
-  if (!appliance) return "Unknown";
-  return appliance
     .split(" ")
     .map((part) =>
       part.length <= 3 && part === part.toUpperCase()
@@ -185,7 +155,7 @@ export function validateBooking(call, args = {}) {
   const customerName = cleanString(args.customer_name, 120);
   const phoneNumber = cleanString(args.phone_number, 40);
   const serviceAddress = cleanString(args.service_address, 240);
-  const applianceType = normalizeAppliance(args.appliance_type);
+  const applianceType = cleanString(args.appliance_type, 80);
   const brand = normalizeBrand(args.appliance_brand);
   const issueDescription = cleanString(args.issue_description, 500);
   const isWarranty = args.is_warranty === true || args.is_warranty === "true";
@@ -482,13 +452,14 @@ export function buildNotification({
     firstNonEmpty(message?.company, custom.company_name),
     160,
   );
-  const appliance = normalizeAppliance(
+  const appliance = cleanString(
     firstNonEmpty(
       booking?.appliance_type,
       custom.appliance_type,
       custom.appliance,
       call.appliance,
     ),
+    160,
   );
   const brand = normalizeBrand(
     firstNonEmpty(booking?.appliance_brand, custom.appliance_brand, custom.brand),
