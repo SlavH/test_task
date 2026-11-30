@@ -20,6 +20,7 @@ import { statsForNotifications } from "./store.mjs";
 import { answerTelegramCommand, sendTelegramMessage } from "./telegram.mjs";
 import { VoiceAgent } from "./voice-agent.mjs";
 import { GeminiCallProcessor } from "./gemini-call-processor.mjs";
+import { TwilioService } from "./twilio-service.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "..", "public");
