@@ -672,22 +672,6 @@ export function createApp({
     res.sendFile(path.join(publicDir, "inbox.html"));
   });
 
-  app.use((req, res) => {
-    if (req.path.startsWith("/api/")) {
-      return res.status(404).json({ error: "not_found" });
-    }
-    return res.status(404).send("Not found");
-  });
-
-  app.use((error, req, res, next) => {
-    if (res.headersSent) return next(error);
-    logger.error("Request failed", error);
-    if (req.path.startsWith("/api/")) {
-      return res.status(500).json({ error: "internal_error" });
-    }
-    return res.status(500).send("Internal server error");
-  });
-
   // Initialize Gemini voice agent (Option B: custom LLM pipeline)
   const voiceAgent = new VoiceAgent({ config, store, notificationService });
 
@@ -732,6 +716,22 @@ export function createApp({
       });
     }),
   );
+
+  app.use((req, res) => {
+    if (req.path.startsWith("/api/")) {
+      return res.status(404).json({ error: "not_found" });
+    }
+    return res.status(404).send("Not found");
+  });
+
+  app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    logger.error("Request failed", error);
+    if (req.path.startsWith("/api/")) {
+      return res.status(500).json({ error: "internal_error" });
+    }
+    return res.status(500).send("Internal server error");
+  });
 
   return app;
 }
