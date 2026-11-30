@@ -58,7 +58,7 @@ for (const line of lines) {
   for (const message of generated) {
     messages.push(message);
     if (message.role === "agent") {
-      console.log(`Grace: ${message.content}`);
+      console.log(`Seda: ${message.content}`);
     } else if (message.role === "tool_call_invocation") {
       console.log(
         `  [tool] ${message.name} ${message.arguments || ""}`.trim(),
