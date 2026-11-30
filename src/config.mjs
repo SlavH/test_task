@@ -66,6 +66,22 @@ export function loadConfig(env = process.env) {
     finalizeOrphans: bool(env.FINALIZE_ORPHANS, true),
     maxWebCallNameLength: 80,
     telegramWebhookSecret: env.TELEGRAM_WEBHOOK_SECRET || "",
+    // Gemini LLM (replaces Retell LLM)
+    geminiApiKey: env.GEMINI_API_KEY || "",
+    geminiModel: env.GEMINI_MODEL || "gemini-3.8-flash",
+    // STT (Groq Whisper)
+    sttApiKey: env.STT_API_KEY || "",
+    sttModel: env.STT_MODEL || "whisper-large-v3-turbo",
+    sttApiUrl: env.STT_API_URL || "https://api.groq.com/openai/v1",
+    // TTS
+    ttsProvider: env.TTS_PROVIDER || "elevenlabs",
+    elevenlabsApiKey: env.ELEVENLABS_API_KEY || "",
+    elevenlabsVoiceId: env.ELEVENLABS_VOICE_ID || "11labs-Adrian",
+    elevenlabsModel: env.ELEVENLABS_MODEL || "eleven_v3",
+    // Voice agent mode
+    voiceAgentMode: env.VOICE_AGENT_MODE || "retell",
+    // Default language
+    defaultLanguage: env.DEFAULT_LANGUAGE || "hy-AM",
   };
 }
 
