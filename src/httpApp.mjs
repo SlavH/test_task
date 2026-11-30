@@ -18,6 +18,7 @@ import {
 import { statsForNotifications } from "./store.mjs";
 import { answerTelegramCommand, sendTelegramMessage } from "./telegram.mjs";
 import { VoiceAgent } from "./voice-agent.mjs";
+import { GeminiCallProcessor } from "./gemini-call-processor.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "..", "public");
@@ -516,6 +517,18 @@ export function createApp({
         analysis,
       });
       await store.markEventProcessed(eventKey);
+
+      // Gemini-enhanced post-call analysis (Option A: Gemini + Retell telephony)
+      if (event === "call_ended" && config.geminiApiKey) {
+        try {
+          const processor = new GeminiCallProcessor({ config, store, notificationService });
+          const transcript = normalizeTranscript(call);
+          await processor.processCompletedCall({ call, transcript, language: config.defaultLanguage });
+        } catch (error) {
+          logger.error("Gemini post-call analysis error", error);
+        }
+      }
+
       return res.json({ ok: true });
     }),
   );
