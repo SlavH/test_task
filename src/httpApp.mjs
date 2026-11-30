@@ -732,6 +732,37 @@ export function createApp({
     }),
   );
 
+  // Initialize Twilio service (Option B: custom telephony with Gemini)
+  const twilioService = new TwilioService({ config, store, notificationService });
+
+  // Twilio webhook for incoming calls - returns TwiML to connect to Media Stream
+  app.post(
+    "/api/voice/twilio-webhook",
+    createRateLimiter(config),
+    asyncRoute(async (req, res) => {
+      const callSid = req.body.CallSid || "";
+      const from = req.body.From || "";
+      const to = req.body.To || "";
+      const twiml = await twilioService.handleIncomingCall({ callSid, from, to });
+      res.setHeader("Content-Type", "application/xml");
+      res.send(twiml);
+    }),
+  );
+
+  // TwiML endpoint for outbound calls and call routing
+  app.get(
+    "/api/voice/twilio-twiml/:callSid",
+    asyncRoute(async (req, res) => {
+      const callSid = req.params.callSid;
+      const twiml = twilioService.generateTwiml({
+        callSid,
+        streamUrl: `wss://${new URL(config.publicBaseUrl).host}/api/voice/twilio-stream/${callSid}`,
+      });
+      res.setHeader("Content-Type", "application/xml");
+      res.send(twiml);
+    }),
+  );
+
   app.use((req, res) => {
     if (req.path.startsWith("/api/")) {
       return res.status(404).json({ error: "not_found" });
