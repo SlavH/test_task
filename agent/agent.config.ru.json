@@ -1,7 +1,7 @@
 {
   "agent_name": "AI Calling Agency - Seda (Russian)",
-  "voice_id": "openai-Nova",
-  "voice_model": "gpt-4o-mini-tts",
+  "voice_id": "11labs-Grace",
+  "voice_model": "eleven_v4",
   "voice_speed": 0.97,
   "enable_dynamic_voice_speed": true,
   "responsiveness": 0.82,
