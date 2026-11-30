@@ -5,7 +5,7 @@ const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 export class GeminiLLM {
   constructor({ apiKey, model = "gemini-3.8-flash" } = {}) {
     this.apiKey = apiKey || process.env.GEMINI_API_KEY;
-    this.model = model || process.env.GEMINI_MODEL || "gemini-3.8-flash";
+    this.model = model || process.env.GEMINI_MODEL || "gemini-2.5-flash";
     if (!this.apiKey) {
       throw new Error("GEMINI_API_KEY is required for Gemini LLM");
     }
