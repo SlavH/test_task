@@ -120,7 +120,7 @@
   ],
   "notes": [
     "Armenian (hy-AM) variant of AI Calling Agency - Seda.",
-    "Voice: OpenAI Nova with tts-1 (supports Armenian hy-AM). Verified working on Retell agent version 14.",
+    "Voice: ElevenLabs Grace with eleven_v4 (supports Armenian hy-AM). Verified working on Retell agent version 16.",
     "Armenian translations in scripts/callflows/armenian.yaml need native speaker review before pilot."
   ]
 }
