@@ -108,4 +108,14 @@ Respond in English unless the caller speaks Armenian or Russian.`,
 
     return prompts[language] || prompts["hy-AM"];
   }
+
+  detectLanguage(text) {
+    // Simple language detection based on script
+    const hasArmenian = /[\u0530-\u058F]/.test(text);
+    const hasCyrillic = /[\u0400-\u04FF]/.test(text);
+
+    if (hasArmenian) return "hy-AM";
+    if (hasCyrillic) return "ru-RU";
+    return "en-US";
+  }
 }

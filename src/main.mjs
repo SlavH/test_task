@@ -4,6 +4,10 @@ import { createPool, closePool } from "./db.mjs";
 import { EventBus, NotificationService } from "./notifications.mjs";
 import { Store } from "./store.mjs";
 import { WebSocketServer } from "ws";
+import { GroqSTT } from "./groq-stt.mjs";
+import { GeminiLLM } from "./gemini-llm.mjs";
+import { GoogleTTS } from "./google-tts.mjs";
+import { normalizeTranscript } from "./retell.mjs";
 
 const config = loadConfig();
 const pool = createPool(config);
@@ -22,16 +26,25 @@ const app = createApp({
   eventBus,
 });
 
+// Initialize AI services
+const stt = new GroqSTT({
+  apiKey: config.sttApiKey,
+  model: config.sttModel,
+});
+
+const llm = new GeminiLLM({
+  apiKey: config.geminiApiKey,
+  model: config.geminiModel,
+});
+
+const tts = new GoogleTTS({ apiKey: config.geminiApiKey });
+
 // Create HTTP server from Express app
 const server = app.listen(config.port, () => {
   console.log(`FixCall inbox listening on ${config.publicBaseUrl}`);
   console.log(`Health check: ${config.publicBaseUrl}/healthz`);
-  if (!config.retellAgentId) {
-    console.warn("RETELL_AGENT_ID is not set; browser calls are disabled.");
-  }
-  if (!config.twilioAccountSid || !config.twilioAuthToken) {
-    console.warn("Twilio credentials not set; Twilio calls are disabled.");
-  }
+  console.log(`Twilio phone: ${config.twilioPhoneNumber}`);
+  console.log(`Voice agent mode: ${config.voiceAgentMode}`);
   if (!config.databaseUrl) {
     console.warn("DATABASE_URL is not set.");
   }
@@ -59,6 +72,9 @@ wss.on("connection", (websocket, req) => {
   let conversationHistory = [];
   let currentLanguage = config.defaultLanguage || "hy-AM";
   let audioChunks = [];
+  let isProcessing = false;
+  let callStartTime = Date.now();
+  let transcript = [];
 
   websocket.on("message", (data) => {
     try {
@@ -69,23 +85,31 @@ wss.on("connection", (websocket, req) => {
         console.log(`Media stream connected: ${callSid}`);
       } else if (event === "start") {
         console.log(`Media stream started: ${callSid}`);
-        currentLanguage = message.start?.custom_parameters?.language || config.defaultLanguage || "hy-AM";
+        currentLanguage =
+          message.start?.custom_parameters?.language ||
+          config.defaultLanguage ||
+          "hy-AM";
       } else if (event === "media") {
         // Receive mulaw audio from Twilio
         const payload = message.media.payload;
         audioChunks.push(payload);
 
-        // Process every 10 chunks (roughly 1 second of audio at 8kHz)
-        if (audioChunks.length >= 10) {
-          processAudioChunk(audioChunks, websocket, callSid);
+        // Process every 15 chunks (roughly 1.5 seconds of audio at 8kHz)
+        if (audioChunks.length >= 15 && !isProcessing) {
+          const chunksToProcess = [...audioChunks];
           audioChunks = [];
+          processAudioChunk(chunksToProcess, websocket, callSid);
         }
       } else if (event === "stop") {
         console.log(`Media stream stopped: ${callSid}`);
         // Process any remaining audio
         if (audioChunks.length > 0) {
-          processAudioChunk(audioChunks, websocket, callSid);
+          const chunksToProcess = [...audioChunks];
+          audioChunks = [];
+          processAudioChunk(chunksToProcess, websocket, callSid, true);
         }
+        // Finalize the call
+        finalizeCall(callSid, transcript);
       }
     } catch (error) {
       console.error("WebSocket message error:", error.message);
@@ -101,76 +125,164 @@ wss.on("connection", (websocket, req) => {
     console.error(`WebSocket error for ${callSid}:`, error.message);
   });
 
-  callSessions.set(callSid, { websocket, conversationHistory, currentLanguage });
+  callSessions.set(callSid, {
+    websocket,
+    conversationHistory,
+    currentLanguage,
+    transcript,
+  });
 });
 
-async function processAudioChunk(chunks, websocket, callSid) {
+async function processAudioChunk(chunks, websocket, callSid, isFinal = false) {
+  const session = callSessions.get(callSid);
+  if (!session || isProcessing) return;
+
+  isProcessing = true;
+
   try {
     // Convert mulaw base64 chunks to a buffer
     const mulawBuffer = Buffer.from(chunks.join(""), "base64");
 
-    // For now, we'll send a placeholder response
-    // In a full implementation, we'd send this to Groq STT, then Gemini, then TTS
-    const session = callSessions.get(callSid);
-    if (!session) return;
+    // Skip if audio is too short (less than 0.5 seconds)
+    if (mulawBuffer.length < 400) {
+      isProcessing = false;
+      return;
+    }
 
-    // Send a simple text response back via Twilio Media Stream
-    const responseText = "I received your message. How can I help you?";
-    const responseAudio = await synthesizeText(responseText, currentLanguage);
+    // Step 1: STT - Transcribe audio using Groq Whisper
+    let callerText = "";
+    try {
+      callerText = await stt.transcribeAudio({
+        audioBuffer: mulawBuffer,
+        contentType: "audio/mulaw",
+      });
+    } catch (sttError) {
+      console.error("STT error:", sttError.message);
+      isProcessing = false;
+      return;
+    }
 
-    if (responseAudio) {
-      const audioBase64 = responseAudio.toString("base64");
-      // Send audio back to Twilio via Media Stream
-      const mediaMessage = {
-        event: "media",
-        streamSid: callSid,
-        media: {
-          payload: audioBase64,
-        },
-      };
-      if (websocket.readyState === 1) {
+    if (!callerText || callerText.trim().length < 2) {
+      isProcessing = false;
+      return;
+    }
+
+    console.log(`Caller (${callSid}): ${callerText}`);
+
+    // Detect language from transcript
+    const detectedLanguage = llm.detectLanguage
+      ? llm.detectLanguage(callerText)
+      : currentLanguage;
+    if (detectedLanguage) {
+      currentLanguage = detectedLanguage;
+    }
+
+    // Add to transcript
+    transcript.push({ role: "user", content: callerText, at: Date.now() });
+    session.transcript = transcript;
+
+    // Step 2: LLM - Generate response using Gemini
+    const systemPrompt = await llm.generateSystemPrompt({
+      companyName: config.companyName,
+      language: currentLanguage,
+    });
+
+    const agentResponse = await llm.generateResponse({
+      systemPrompt,
+      conversationHistory: session.conversationHistory,
+      language: currentLanguage,
+    });
+
+    console.log(`Seda (${callSid}): ${agentResponse}`);
+
+    // Add to conversation history
+    session.conversationHistory.push({ role: "user", content: callerText });
+    session.conversationHistory.push({ role: "agent", content: agentResponse });
+
+    // Keep history manageable (last 10 turns)
+    if (session.conversationHistory.length > 20) {
+      session.conversationHistory = session.conversationHistory.slice(-20);
+    }
+
+    transcript.push({ role: "agent", content: agentResponse, at: Date.now() });
+
+    // Step 3: TTS - Synthesize response using Google Gemini TTS
+    let audioBuffer = null;
+    try {
+      audioBuffer = await tts.synthesizeText({
+        text: agentResponse,
+        language: currentLanguage,
+      });
+    } catch (ttsError) {
+      console.error("TTS error:", ttsError.message);
+    }
+
+    // Step 4: Send audio back to Twilio via Media Stream
+    if (audioBuffer && websocket.readyState === 1) {
+      const audioBase64 = audioBuffer.toString("base64");
+      // Send in chunks of reasonable size for Twilio
+      const chunkSize = 160; // ~20ms of mulaw at 8kHz
+      for (let i = 0; i < audioBuffer.length; i += chunkSize) {
+        const chunk = audioBuffer.slice(i, i + chunkSize);
+        const mediaMessage = {
+          event: "media",
+          streamSid: callSid,
+          media: {
+            payload: chunk.toString("base64"),
+          },
+        };
         websocket.send(JSON.stringify(mediaMessage));
+        // Small delay between chunks to simulate real-time streaming
+        await new Promise((resolve) => setTimeout(resolve, 20));
       }
+    }
+
+    // Send mark to indicate end of response
+    if (websocket.readyState === 1) {
+      websocket.send(
+        JSON.stringify({
+          event: "mark",
+          streamSid: callSid,
+          mark: { name: "response_end" },
+        }),
+      );
     }
   } catch (error) {
     console.error("Audio processing error:", error.message);
+  } finally {
+    isProcessing = false;
   }
 }
 
-async function synthesizeText(text, language) {
+async function finalizeCall(callSid, transcript) {
+  const session = callSessions.get(callSid);
+  if (!session) return;
+
   try {
-    // Use Google Gemini TTS
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent?key=${config.geminiApiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-          },
-        }),
-        signal: AbortSignal.timeout(15000),
-      },
-    );
+    // Build call object for notification service
+    const call = {
+      call_id: callSid,
+      start_timestamp: new Date(callStartTime).toISOString(),
+      end_timestamp: new Date().toISOString(),
+      call_analysis: null,
+      transcript_object: transcript,
+    };
 
-    if (!response.ok) {
-      const text = await response.text();
-      console.error("TTS error:", text);
-      return null;
+    // Store the call
+    await store.upsertCall(call);
+
+    // Finalize the call through notification service (generates notification + Telegram)
+    const notification = await notificationService.finalizeCall(call);
+    console.log(`Call finalized: ${callSid}`, notification?.summary || "no summary");
+
+    // Send Telegram notification if configured
+    if (config.telegramBotToken && config.telegramChatId) {
+      console.log(`Telegram notification sent for call ${callSid}`);
     }
-
-    const data = await response.json();
-    const candidate = data.candidates?.[0];
-    if (!candidate || !candidate.content?.parts?.[0]?.inlineData?.data) {
-      return null;
-    }
-
-    return Buffer.from(candidate.content.parts[0].inlineData.data, "base64");
   } catch (error) {
-    console.error("TTS error:", error.message);
-    return null;
+    console.error("Call finalization error:", error.message);
+  } finally {
+    callSessions.delete(callSid);
   }
 }
 
