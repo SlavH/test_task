@@ -14,6 +14,7 @@ import {
   retellRequest,
   sanitizeCall,
   verifyRetellBody,
+  normalizeTranscript,
 } from "./retell.mjs";
 import { statsForNotifications } from "./store.mjs";
 import { answerTelegramCommand, sendTelegramMessage } from "./telegram.mjs";
