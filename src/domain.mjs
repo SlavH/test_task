@@ -39,6 +39,8 @@ const BRAND_ALIASES = {
   LG: ["lg"],
   Samsung: ["samsung"],
   GE: ["ge", "general electric", "general electrics", "ge appliances"],
+  // Accented / non-standard pronunciations heard on Armenian calls
+  "Hala Zennik": ["hala zennik", "hala zennik", "halazennik", "hala-zennik"],
 };
 
 export function cleanString(value, max = 300) {
