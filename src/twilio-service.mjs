@@ -62,7 +62,7 @@ export class TwilioService {
         audioBuffer.push(payload);
 
         // Process audio chunks - in a real implementation, we'd buffer
-        # and send to STT when we have enough audio
+        // and send to STT when we have enough audio
       } else if (event === "stop") {
         console.log(`Media stream stopped for call ${callSid}`);
       }
