@@ -1,7 +1,7 @@
 {
-  "agent_name": "AI Calling Agency - Seda (Armenian)",
-  "voice_id": "11labs-Grace",
-  "voice_model": "eleven_v4",
+  "agent_name": "RandomService Repair Agent (Armenian)",
+  "voice_id": "11labs-Adrian",
+  "voice_model": "eleven_v3",
   "voice_speed": 0.97,
   "enable_dynamic_voice_speed": true,
   "responsiveness": 0.82,
@@ -120,7 +120,7 @@
   ],
   "notes": [
     "Armenian (hy-AM) variant of AI Calling Agency - Seda.",
-    "Voice: ElevenLabs Grace with eleven_v4 (supports Armenian hy-AM). Verified working on Retell agent version 16.",
+    "Voice: ElevenLabs Adrian with eleven_v3 (supports Armenian hy-AM). Verified working on Retell agent version 1.",
     "Armenian translations in scripts/callflows/armenian.yaml need native speaker review before pilot."
   ]
 }
