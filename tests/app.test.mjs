@@ -110,7 +110,7 @@ function callWith({ id, transcript, from = "+14155550100" }) {
 
 function standardTranscript() {
   return [
-    ["agent", "Thanks for calling FixCall Appliance Repair, this is Grace. How can I help?"],
+    ["agent", "Barev. AI Calling Agency-ov, Seda em. Inchvor karoghum em kargnvel?"],
     ["user", "My Whirlpool dishwasher is leaking."],
     ["agent", "What's your name and the best callback number?"],
     ["user", "Jane Miller, 415-555-0138."],

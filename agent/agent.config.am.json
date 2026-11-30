@@ -119,7 +119,7 @@
     }
   ],
   "notes": [
-    "Armenian (hy-AM) variant of FixCall - Grace.",
+    "Armenian (hy-AM) variant of AI Calling Agency - Seda.",
     "Voice ID and STT language need verification against available ElevenLabs/Retell voices for Armenian. If no Armenian voice is available, fall back to Russian/English speech with Armenian text prompts.",
     "Armenian translations in scripts/callflows/armenian.yaml need native speaker review before pilot."
   ]

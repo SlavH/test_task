@@ -180,7 +180,7 @@ export async function provisionAgent({ config, store = null, baseUrl = null }) {
       const result = await retellRequest(config, "POST", `/v2/list-agents${suffix}`, {
         filter_criteria: { channel: { type: "string", op: "eq", value: "voice" } },
       });
-      const match = (result.items || []).find((agent) => agent.agent_name === "FixCall - Grace");
+      const match = (result.items || []).find((agent) => agent.agent_name === "AI Calling Agency - Seda");
       if (match) return retellRequest(config, "GET", `/get-agent/${match.agent_id}`);
       if (!result.has_more) break;
       paginationKey = result.pagination_key;

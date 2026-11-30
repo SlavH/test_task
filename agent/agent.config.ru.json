@@ -1,6 +1,6 @@
 {
   "agent_name": "AI Calling Agency - Seda (Russian)",
-  "voice_id": "11labs-Seda",
+  "voice_id": "openai-Nova",
   "voice_model": "eleven_flash_v2_5",
   "voice_speed": 0.97,
   "enable_dynamic_voice_speed": true,
@@ -119,7 +119,7 @@
     }
   ],
   "notes": [
-    "Russian (ru-RU) variant of FixCall - Grace.",
+    "Russian (ru-RU) variant of AI Calling Agency - Seda.",
     "Voice ID and STT language need verification against available ElevenLabs/Retell voices for Russian.",
     "Russian translations in scripts/callflows/russian.yaml need native speaker review before pilot."
   ]
