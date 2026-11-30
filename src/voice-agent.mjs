@@ -22,7 +22,7 @@ export class VoiceAgent {
 
     // TTS provider selection
     this.tts = null;
-    this.ttsProvider = config.ttsProvider || "elevenlabs";
+    this.ttsProvider = config.ttsProvider || "google";
 
     if (this.ttsProvider === "google") {
       this.tts = new GoogleTTS({ apiKey: config.geminiApiKey });
@@ -32,9 +32,8 @@ export class VoiceAgent {
       this.elevenlabsVoiceId = config.elevenlabsVoiceId || "11labs-Adrian";
       this.elevenlabsModel = config.elevenlabsModel || "eleven_v3";
     }
-
-    this.language = config.defaultLanguage || "hy-AM";
     this.companyName = config.companyName || "FixCall Appliance Repair";
+    this.language = config.defaultLanguage || "hy-AM";
   }
 
   async processTurn({ callerTranscript, conversationHistory, language }) {

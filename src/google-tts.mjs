@@ -1,36 +1,33 @@
-const GOOGLE_TTS_API_BASE = "https://texttospeech.googleapis.com/v1";
+const GOOGLE_TTS_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
-// Voice mapping by language for Google Cloud TTS
-const VOICE_MAP = {
-  "hy-AM": { languageCode: "hy-AM", name: "hy-AM-Wavenet-A", ssmlGender: "FEMALE" },
-  "ru-RU": { languageCode: "ru-RU", name: "ru-RU-Wavenet-C", ssmlGender: "FEMALE" },
-  "en-US": { languageCode: "en-US", name: "en-US-Wavenet-F", ssmlGender: "FEMALE" },
+// Voice mapping by language for Gemini TTS models
+const TTS_MODEL_MAP = {
+  "hy-AM": "gemini-3.8-flash-tts",
+  "ru-RU": "gemini-3.8-flash-tts",
+  "en-US": "gemini-3.8-flash-tts",
 };
 
 export class GoogleTTS {
-  constructor({ apiKey } = {}) {
+  constructor({ apiKey, model } = {}) {
     this.apiKey = apiKey || process.env.GEMINI_API_KEY;
+    this.model = model || process.env.GEMINI_TTS_MODEL || "gemini-3.8-flash-tts";
     if (!this.apiKey) {
       throw new Error("API key is required for Google TTS");
     }
   }
 
   async synthesizeText({ text, language = "hy-AM" }) {
-    const voiceConfig = VOICE_MAP[language] || VOICE_MAP["hy-AM"];
+    const modelName = TTS_MODEL_MAP[language] || this.model;
 
     const response = await fetch(
-      `${GOOGLE_TTS_API_BASE}/text:synthesize?key=${this.apiKey}`,
+      `${GOOGLE_TTS_API_BASE}/models/${modelName}:generateContent?key=${this.apiKey}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          input: { text },
-          voice: voiceConfig,
-          audioConfig: {
-            audioEncoding: "MP3",
-            speakingRate: 1.0,
-            pitch: 0,
-            volumeGainDb: 0,
+          contents: [{ parts: [{ text }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
           },
         }),
         signal: AbortSignal.timeout(15000),
@@ -43,11 +40,17 @@ export class GoogleTTS {
     }
 
     const data = JSON.parse(responseText);
-    if (!data.audioContent) {
-      throw new Error("Google TTS returned no audio content");
+    const candidate = data.candidates?.[0];
+    if (!candidate || !candidate.content?.parts?.[0]) {
+      throw new Error("Google TTS returned no response content");
     }
 
-    return Buffer.from(data.audioContent, "base64");
+    const part = candidate.content.parts[0];
+    if (!part.inlineData || !part.inlineData.data) {
+      throw new Error("Google TTS returned no audio data");
+    }
+
+    return Buffer.from(part.inlineData.data, "base64");
   }
 
   async getAvailableVoices({ languageCode } = {}) {
